@@ -1,5 +1,5 @@
 <?php
-$seoBaseUrl = 'https://tudominio.com';
+$seoBaseUrl = 'https://ensamblastore.shop';
 $seoPages = [
     'inicio' => [
         'title' => 'Computadoras y componentes para armar tu PC | EnsamblaStore',
