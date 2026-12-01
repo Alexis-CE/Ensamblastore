@@ -65,7 +65,7 @@ $gaMeasurementId = 'G-XXXXXXXXXX';
 <meta name="robots" content="<?= $seoRobots ?>">
 <link rel="canonical" href="<?= htmlspecialchars($seoCanonical, ENT_QUOTES, 'UTF-8') ?>">
 <link rel="sitemap" type="application/xml" href="<?= $seoBaseUrl ?>/sitemap.xml">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EnsamblaStore">
 <meta property="og:locale" content="es_MX">
@@ -93,10 +93,23 @@ $gaMeasurementId = 'G-XXXXXXXXXX';
 <?php if ($seoKey === 'inicio'): ?>
     <script type="application/ld+json"><?= json_encode([
         '@context' => 'https://schema.org',
-        '@type' => 'Organization',
-        '@id' => $seoBaseUrl . '/#organization',
-        'name' => 'EnsamblaStore',
-        'url' => $seoBaseUrl . '/',
-        'logo' => $seoImage,
+        '@graph' => [
+            [
+                '@type' => 'Organization',
+                '@id' => $seoBaseUrl . '/#organization',
+                'name' => 'EnsamblaStore',
+                'url' => $seoBaseUrl . '/',
+                'logo' => $seoImage,
+            ],
+            [
+                '@type' => 'WebSite',
+                '@id' => $seoBaseUrl . '/#website',
+                'url' => $seoBaseUrl . '/',
+                'name' => 'EnsamblaStore',
+                'publisher' => [
+                    '@id' => $seoBaseUrl . '/#organization',
+                ],
+            ],
+        ],
     ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) ?></script>
 <?php endif; ?>
