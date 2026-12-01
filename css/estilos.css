@@ -214,6 +214,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline
 .brand-group { min-width: 0; padding: 20px; border: 1px solid var(--line); background: #ffffff06; }
 .brand-group h3 { margin-bottom: 14px; color: var(--green); font-family: var(--display); font-size: 17px; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+/* Recomendaciones: tarjetas en cuadricula en vez de un grupo por fila */
+.brand-groups.modo-recomendacion { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; align-items: stretch; }
+.brand-groups.modo-recomendacion > .brand-group:not([hidden]), .brand-groups.modo-recomendacion .product-grid { display: contents; }
+.brand-groups.modo-recomendacion > .brand-group[hidden], .brand-groups.modo-recomendacion .product-card[hidden] { display: none; }
+.brand-groups.modo-recomendacion .brand-group > h3 { display: none; }
+.brand-groups.modo-recomendacion > .catalog-empty { grid-column: 1 / -1; }
+.recommendation-results ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .product-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: var(--ink); }
 .product-image { width: 100%; aspect-ratio: 4 / 3; min-height: 0; flex: 0 0 auto; display: grid; place-items: center; color: var(--muted); background: linear-gradient(145deg, var(--panel), var(--ink)); font-size: 11px; }
 .product-image-preview { cursor: zoom-in; }

@@ -11,6 +11,7 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
     const listaRecomendaciones = resultados?.querySelector('[data-recommendation-list]');
     const mensajeRecomendaciones = resultados?.querySelector('[data-recommendation-message]');
     const sinResultados = raizCatalogo.querySelector('[data-filter-empty]');
+    const contenedorMarcas = raizCatalogo.querySelector('.brand-groups');
     let recomendacionesActivas = false;
 
     const normalizar = (texto) => texto
@@ -96,6 +97,7 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
 
         if (sinResultados) sinResultados.hidden = visibles > 0;
         if (resultados) resultados.hidden = !recomendacionesActivas;
+        contenedorMarcas?.classList.toggle('modo-recomendacion', recomendacionesActivas);
         if (listaRecomendaciones) {
             listaRecomendaciones.replaceChildren();
             clasificadas.slice(0, 3).forEach(({ producto }) => {
