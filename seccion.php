@@ -190,8 +190,6 @@ $vistaCatalogo = in_array($vista, ['computadoras', 'componentes'], true);
                 </summary>
                 <nav class="main-nav" aria-label="Navegación principal">
                     <a href="index.php">INICIO</a>
-                    <a href="seccion.php?vista=computadoras">COMPUTADORAS</a>
-                    <a href="seccion.php?vista=componentes">COMPONENTES</a>
                     <a href="seccion.php?vista=acerca">ACERCA DE</a>
                     <a href="seccion.php?vista=privacidad">PRIVACIDAD</a>
                     <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Cambiar entre tema oscuro y claro" data-theme-switch>

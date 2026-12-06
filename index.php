@@ -166,8 +166,24 @@ if ($accion === 'registro' && !$logueado) {
             $consulta = $conexion->prepare('INSERT INTO usuarios (usuario, contrasena_hash) VALUES (?, ?)');
             $consulta->bind_param('ss', $usuario, $hash);
             $consulta->execute();
-            $okRegistro = 'Cuenta creada. Ya puedes iniciar sesión.';
-            $vista = 'login';
+            $usuarioId = $consulta->insert_id;
+            $consulta->close();
+
+            session_regenerate_id(true);
+            $_SESSION['usuario'] = $usuario;
+            $_SESSION['usuario_id'] = (int) $usuarioId;
+            $_SESSION['rol'] = 'cliente';
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            $logueado = true;
+
+            if (isset($_SESSION['producto_pendiente_carrito'])) {
+                $accion = 'agregar_carrito';
+                $_POST['producto_id'] = $_SESSION['producto_pendiente_carrito'];
+                unset($_SESSION['producto_pendiente_carrito']);
+            } else {
+                header('Location: index.php');
+                exit;
+            }
         } catch (mysqli_sql_exception $e) {
             $errorRegistro = 'No se pudo crear la cuenta. Puede que ese usuario ya exista.';
         }
@@ -566,14 +582,13 @@ $seoKey = 'inicio';
                 </summary>
                 <nav class="main-nav" aria-label="Navegación principal">
                     <a href="#inicio">INICIO</a>
-                    <a href="seccion.php?vista=computadoras">COMPUTADORAS</a>
-                    <a href="seccion.php?vista=componentes">COMPONENTES</a>
                     <a href="seccion.php?vista=acerca">ACERCA DE</a>
+                    <a href="seccion.php?vista=privacidad">PRIVACIDAD</a>
                     <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Cambiar entre tema oscuro y claro" data-theme-switch>
                         <span class="theme-track"><span class="theme-thumb"></span></span>
                         <span class="theme-text" data-theme-text>OSCURO</span>
                     </button>
-                    <a class="nav-contact" <?= $enlaceContacto ?>>HABLEMOS <span aria-hidden="true">↗</span></a>
+                    <a class="nav-contact" <?= $enlaceContacto ?>>SOPORTE <span aria-hidden="true">↗</span></a>
                 </nav>
             </details>
         </div>
