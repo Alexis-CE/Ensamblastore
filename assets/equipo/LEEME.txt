@@ -1,0 +1,14 @@
+FOTOS DEL EQUIPO - EnsamblaStore
+================================
+
+Guarda aqui un retrato de rostro por integrante, cuadrado.
+Tamano recomendado: 320 x 320 px. Formato: WebP o JPEG.
+
+Usa estos nombres exactos:
+- cristian-kaled-amador-ibarra.webp
+- alexis-carbajal-espinoza.webp
+- dereck-alejandro-estrada-morales.webp
+- merino-vazquez-jose-miguel.webp
+- rodriguez-dominguez-juan-omar.webp
+
+Si usas JPEG, cambia la extension correspondiente en secciones/acerca.php.

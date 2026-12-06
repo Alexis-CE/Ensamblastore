@@ -7,6 +7,7 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
     const productos = [...raizCatalogo.querySelectorAll('[data-product-category]')];
     const busqueda = filtros.querySelector('[data-product-search]');
     const cuestionario = raizCatalogo.querySelector('[data-recommendation-quiz]');
+    const controlCuestionario = raizCatalogo.querySelector('[data-quiz-toggle]');
     const resultados = raizCatalogo.querySelector('[data-recommendation-results]');
     const listaRecomendaciones = resultados?.querySelector('[data-recommendation-list]');
     const mensajeRecomendaciones = resultados?.querySelector('[data-recommendation-message]');
@@ -14,12 +15,23 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
     const contenedorMarcas = raizCatalogo.querySelector('.brand-groups');
     let recomendacionesActivas = false;
 
+    controlCuestionario?.addEventListener('click', () => {
+        const mostrar = cuestionario.hidden;
+        cuestionario.hidden = !mostrar;
+        controlCuestionario.setAttribute('aria-expanded', String(mostrar));
+        controlCuestionario.classList.toggle('is-open', mostrar);
+        controlCuestionario.querySelector('[data-quiz-toggle-label]').textContent = mostrar
+            ? 'Ocultar recomendaciones'
+            : catalogo === 'computadoras' ? 'Encuentra tu equipo ideal' : 'Encuentra el componente ideal';
+        controlCuestionario.querySelector('.quiz-toggle-icon').textContent = mostrar ? '\u2212' : '+';
+    });
+
     const normalizar = (texto) => texto
         .toLocaleLowerCase('es')
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
 
-    const puntuar = (producto, uso, prioridad) => {
+    const puntuar = (producto, uso) => {
         const texto = normalizar(`${producto.innerText} ${producto.dataset.productCategory}`);
         const contieneAlguno = (terminos) => terminos.some((termino) => texto.includes(termino));
         const categoriaProducto = producto.dataset.productCategory;
@@ -41,21 +53,12 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
             puntaje += categoriaProducto ? 1 : 0;
         }
 
-        if (prioridad === 'potencia') {
-            puntaje += contieneAlguno(['rtx', 'geforce', 'core i7', 'core 9', 'ryzen 7', '32 gb', 'ddr5']) ? 3 : 0;
-            puntaje += categoriaProducto === 'tarjeta-grafica' ? 2 : categoriaProducto === 'procesador' ? 1 : 0;
-        } else if (prioridad === 'almacenamiento') {
-            puntaje += contieneAlguno(['1 tb', '1tb', 'nvme', 'ssd', '480 gb', '512 gb']) ? 3 : 0;
-            puntaje += categoriaProducto === 'almacenamiento' ? 2 : 0;
-        }
-
         return puntaje;
     };
 
     const filtrar = () => {
         const textoBusqueda = normalizar(busqueda?.value.trim() || '');
         const textoUso = cuestionario?.querySelector('[data-quiz-use]').value || '';
-        const textoPrioridad = cuestionario?.querySelector('[data-quiz-priority]').value || '';
         const presupuesto = Number(cuestionario?.querySelector('[data-quiz-budget]').value || 0);
         const elegibles = productos.filter((producto) => {
             const coincideMarca = marca.value === 'todas'
@@ -74,7 +77,7 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
                 .map((producto, indice) => ({
                     producto,
                     indice,
-                    puntaje: puntuar(producto, textoUso, textoPrioridad),
+                    puntaje: puntuar(producto, textoUso),
                     precio: Number(producto.dataset.productPrice),
                 }))
                 .sort((a, b) => b.puntaje - a.puntaje || a.precio - b.precio || a.indice - b.indice)
@@ -131,6 +134,21 @@ document.querySelectorAll('[data-catalog-filter]').forEach((filtros) => {
         requestAnimationFrame(filtrar);
     });
     filtrar();
+});
+
+document.querySelectorAll('[data-projects-toggle]').forEach((boton) => {
+    const panel = document.getElementById(boton.getAttribute('aria-controls'));
+    const etiqueta = boton.querySelector('[data-projects-toggle-label]');
+    const icono = boton.querySelector('.quiz-toggle-icon');
+
+    boton.addEventListener('click', () => {
+        const mostrar = panel.hidden;
+        panel.hidden = !mostrar;
+        boton.setAttribute('aria-expanded', String(mostrar));
+        boton.classList.toggle('is-open', mostrar);
+        etiqueta.textContent = mostrar ? 'Ocultar proyectos' : 'Ver proyectos seleccionados';
+        icono.textContent = mostrar ? '\u2212' : '+';
+    });
 });
 
 const menusNavegacion = document.querySelectorAll('.site-header details');

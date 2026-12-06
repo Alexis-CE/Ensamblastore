@@ -719,18 +719,7 @@ $seoKey = 'inicio';
         </section>
     </main>
 
-    <footer class="site-footer">
-        <a class="brand footer-brand" href="#inicio"><span class="brand-mark">e/</span><span class="brand-name">ENSAMBLA<span>STORE</span></span></a>
-        <p>Tecnología a tu medida.</p>
-        <a class="footer-link" <?= $enlaceContacto ?>>HABLEMOS <span aria-hidden="true">↗</span></a>
-        <nav class="footer-nav" aria-label="Enlaces del sitio">
-            <a href="seccion.php?vista=computadoras">Computadoras</a>
-            <a href="seccion.php?vista=componentes">Componentes</a>
-            <a href="seccion.php?vista=acerca">Acerca de</a>
-            <a href="seccion.php?vista=soporte">Contacto</a>
-            <a href="seccion.php?vista=privacidad">Privacidad</a>
-        </nav>
-    </footer>
+    <?php include __DIR__ . '/includes/footer.php'; ?>
     <p class="creditos">Modelo 3D "<a href="https://sketchfab.com/3d-models/asus-strix-b-550-f-gaming-motherboard-realistic-3eba5f45bed74fbeb2647de38047000f" target="_blank" rel="noopener">Asus Strix b-550-f Gaming Motherboard Realistic</a>" por <a href="https://sketchfab.com/MUSHROOM_BUILDS" target="_blank" rel="noopener">MUSHROOM_BUILDS</a>, licencia <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>.</p>
 
     <?php if (!$logueado): ?>

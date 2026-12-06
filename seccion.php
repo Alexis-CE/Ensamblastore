@@ -1,6 +1,11 @@
 <?php
 require_once __DIR__ . '/includes/sesion.php';
 
+$baseSitio = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+if ($baseSitio === '.') {
+    $baseSitio = '';
+}
+
 $secciones = [
     'computadoras' => ['titulo' => 'Catálogo de computadoras', 'archivo' => 'computadoras.php'],
     'componentes' => ['titulo' => 'Catálogo de componentes', 'archivo' => 'componentes.php'],
@@ -160,6 +165,7 @@ if ($vista === 'gracias') {
     unset($_SESSION['contacto_enviado']);
 }
 $seoKey = $vista;
+$vistaCatalogo = in_array($vista, ['computadoras', 'componentes'], true);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -171,7 +177,7 @@ $seoKey = $vista;
     <script>try { document.documentElement.dataset.tema = localStorage.getItem('tema') === 'claro' ? 'claro' : 'oscuro'; } catch (e) { document.documentElement.dataset.tema = 'oscuro'; }</script>
     <link rel="stylesheet" href="css/estilos.css?v=<?= filemtime(__DIR__ . '/css/estilos.css') ?>">
 </head>
-<body class="has-mobile-cta">
+<body<?= $vistaCatalogo ? '' : ' class="has-mobile-cta"' ?>>
     <header class="site-header view-header">
         <div class="header-left">
             <a class="brand" href="index.php" aria-label="EnsamblaStore, inicio">
@@ -291,20 +297,11 @@ $seoKey = $vista;
     </dialog>
     <?php endif; ?>
 
-    <footer class="site-footer">
-        <a class="brand footer-brand" href="index.php"><span class="brand-mark">e/</span><span class="brand-name">ENSAMBLA<span>STORE</span></span></a>
-        <p>Tecnología a tu medida.</p>
-        <a class="footer-link" <?= $enlaceContacto ?>>SOPORTE <span aria-hidden="true">↗</span></a>
-        <nav class="footer-nav" aria-label="Enlaces del sitio">
-            <a href="seccion.php?vista=computadoras">Computadoras</a>
-            <a href="seccion.php?vista=componentes">Componentes</a>
-            <a href="seccion.php?vista=acerca">Acerca de</a>
-            <a href="seccion.php?vista=soporte">Contacto</a>
-            <a href="seccion.php?vista=privacidad">Privacidad</a>
-        </nav>
-    </footer>
+    <?php include __DIR__ . '/includes/footer.php'; ?>
 
-    <a class="mobile-sticky-cta" href="seccion.php?vista=computadoras">Explorar catálogo</a>
+    <?php if (!$vistaCatalogo): ?>
+        <a class="mobile-sticky-cta" href="seccion.php?vista=computadoras">Explorar catálogo</a>
+    <?php endif; ?>
     <script src="js/secciones.js?v=<?= filemtime(__DIR__ . '/js/secciones.js') ?>" defer></script>
 </body>
 </html>

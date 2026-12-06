@@ -1,9 +1,13 @@
-<section class="catalog-section catalog-section-alt" id="componentes" data-catalog="componentes" aria-labelledby="componentes-title">
+<section class="catalog-section" id="componentes" data-catalog="componentes" aria-labelledby="componentes-title">
     <header class="catalog-heading">
         <p class="eyebrow"><span></span> CATÁLOGO</p>
         <h1 id="componentes-title">Componentes</h1>
         <p>Explora piezas para actualizar tu computadora o armar un equipo desde cero.</p>
     </header>
+    <nav class="catalog-switch" aria-label="Cambiar categoría del catálogo">
+        <a href="seccion.php?vista=computadoras">Computadoras</a>
+        <a href="seccion.php?vista=componentes" aria-current="page">Componentes</a>
+    </nav>
 
     <div class="catalog-filters" data-catalog-filter="componentes">
         <label class="catalog-search">Buscar producto
@@ -27,7 +31,11 @@
         </label>
     </div>
 
-    <form class="recommendation-quiz" data-recommendation-quiz>
+    <button class="quiz-toggle" type="button" data-quiz-toggle aria-expanded="false" aria-controls="quiz-componentes">
+        <span data-quiz-toggle-label>Encuentra el componente ideal</span>
+        <span class="quiz-toggle-icon" aria-hidden="true">+</span>
+    </button>
+    <form class="recommendation-quiz" id="quiz-componentes" data-recommendation-quiz hidden>
         <div class="quiz-heading">
             <h3>Encuentra el componente ideal</h3>
             <p>Cuéntanos qué necesitas y te mostramos opciones del catálogo.</p>
@@ -47,13 +55,6 @@
                 <option value="gaming">Mejorar gaming</option>
                 <option value="creacion">Diseño y creación</option>
                 <option value="actualizar">Actualizar mi equipo</option>
-            </select>
-        </label>
-        <label>¿Qué priorizas?
-            <select data-quiz-priority>
-                <option value="">Equilibrio</option>
-                <option value="potencia">Potencia y rendimiento</option>
-                <option value="almacenamiento">Almacenamiento</option>
             </select>
         </label>
         <div class="quiz-actions">

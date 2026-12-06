@@ -4,6 +4,10 @@
         <h1 id="computadoras-title">Computadoras</h1>
         <p>Encuentra el equipo ideal para trabajar, crear o jugar.</p>
     </header>
+    <nav class="catalog-switch" aria-label="Cambiar categoría del catálogo">
+        <a href="seccion.php?vista=computadoras" aria-current="page">Computadoras</a>
+        <a href="seccion.php?vista=componentes">Componentes</a>
+    </nav>
 
     <div class="catalog-filters" data-catalog-filter="computadoras">
         <label class="catalog-search">Buscar producto
@@ -27,7 +31,11 @@
         </label>
     </div>
 
-    <form class="recommendation-quiz" data-recommendation-quiz>
+    <button class="quiz-toggle" type="button" data-quiz-toggle aria-expanded="false" aria-controls="quiz-computadoras">
+        <span data-quiz-toggle-label>Encuentra tu equipo ideal</span>
+        <span class="quiz-toggle-icon" aria-hidden="true">+</span>
+    </button>
+    <form class="recommendation-quiz" id="quiz-computadoras" data-recommendation-quiz hidden>
         <div class="quiz-heading">
             <h3>Encuentra tu equipo ideal</h3>
             <p>Cuéntanos qué necesitas y te mostramos opciones del catálogo.</p>
@@ -47,13 +55,6 @@
                 <option value="estudio">Estudio u oficina</option>
                 <option value="gaming">Gaming</option>
                 <option value="creacion">Diseño y creación</option>
-            </select>
-        </label>
-        <label>¿Qué priorizas?
-            <select data-quiz-priority>
-                <option value="">Equilibrio</option>
-                <option value="potencia">Potencia y rendimiento</option>
-                <option value="almacenamiento">Almacenamiento</option>
             </select>
         </label>
         <div class="quiz-actions">
